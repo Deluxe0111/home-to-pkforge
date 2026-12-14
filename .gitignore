@@ -1,0 +1,23 @@
+# .NET / IDE
+**/bin/
+**/obj/
+.vs/
+*.user
+*.suo
+
+# Personal Pokemon data and generated exports
+*.ph4
+*.eh4
+*.pk[0-9]
+*.pa[0-9]
+*.pb[0-9]
+*.pc[0-9]
+*.pkh
+*.ekh
+*.sav
+*.bin
+report.csv
+PKForge/
+PKForge-Boxes-*/
+Box [0-9]*/
+.pkforge-bank.json

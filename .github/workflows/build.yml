@@ -1,0 +1,21 @@
+name: Build
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  compile:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - name: Fetch pinned PKHeX source
+        shell: pwsh
+        run: git clone --branch 26.10.18 --depth 1 https://github.com/kwsch/PKHeX.git "$env:RUNNER_TEMP/PKHeX"
+      - name: Build converter
+        shell: pwsh
+        run: dotnet build HomeToPKForge.csproj -c Release "-p:PKHeXCoreProject=$env:RUNNER_TEMP/PKHeX/PKHeX.Core/PKHeX.Core.csproj"
