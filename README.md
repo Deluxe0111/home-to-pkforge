@@ -4,11 +4,15 @@
 
 An offline batch converter for decrypted Pokémon HOME v4 files (`.ph4`) produced by [HOME Live Plugin](https://github.com/Manu098vm/HOME-Live-Plugin). It uses [PKHeX.Core](https://github.com/kwsch/PKHeX) to export game-specific Pokémon files, then arranges them for [PKForge](https://github.com/sofianeelhor/PKForge)'s folder synchronisation feature.
 
-**Status:** v0.2.0 initial public source release. The box-preserving converter has been reported working on a real 200-box HOME collection imported into PKForge. This repository removes the original user's machine-specific default dump path. No personal Pokémon data or PKHeX binaries are included.
+## Why I built this
+
+I wanted to keep my Pokémon collection locally without relying on Pokémon HOME to access it, and to move it into PKForge without having to reorganise every box manually. I built this converter to make that migration straightforward and successfully imported my own 200-box collection into PKForge.
+
+**Status:** v0.2.1 supports up to 300 boxes (9,000 Pokémon). The original 200-box migration has been tested in practice; the expanded capacity has not yet been tested with a full 300-box collection. No personal Pokémon data or PKHeX binaries are included.
 
 ## Features
 
-- Processes up to 200 numbered HOME boxes, retaining box membership and numbers.
+- Processes up to 300 numbered HOME boxes (9,000 Pokémon), retaining box membership and numbers.
 - Exports existing game-specific data as `.pk8`, `.pk9`, `.pa8`, `.pa9`, `.pb8` or `.pb7`.
 - Prioritises existing Gigantamax data, then Alpha data, then PKHeX's preferred original/fallback game data.
 - Checks core Pokémon identity, shiny status, HOME tracker where supported, and output checksum; reports warnings and failed conversions in `report.csv`.
@@ -55,7 +59,7 @@ HOME/
     0001 - Bulbasaur <id>.eh4
   Box 002/
     ...
-  Box 200/
+  Box 300/
 
 PKForge-Migration/
   report.csv
@@ -65,7 +69,7 @@ PKForge-Migration/
         001 - Bulbasaur.pa9
       02 - Box 2/
         ...
-      200 - Box 200/
+      300 - Box 300/
 ```
 
 The example output format depends on each Pokémon's existing side data. Encrypted `.eh4` files are ignored to avoid importing a second copy of the same record. Each box is sorted by source filename and assigned slots 1–30. Failed conversions leave their assigned slot vacant.

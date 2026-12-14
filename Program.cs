@@ -17,8 +17,8 @@ foreach (var directory in Directory.EnumerateDirectories(input))
 {
     var match = Regex.Match(Path.GetFileName(directory), @"^Box\s+(\d+)$", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
     if (!match.Success) continue;
-    if (!int.TryParse(match.Groups[1].Value, out var number) || number < 1 || number > 200 || !boxes.TryAdd(number, directory))
-    { Console.Error.WriteLine($"Invalid or duplicate HOME box number: {directory}"); return 2; }
+    if (!int.TryParse(match.Groups[1].Value, out var number) || number < 1 || number > 300 || !boxes.TryAdd(number, directory))
+    { Console.Error.WriteLine($"Invalid or duplicate HOME box number (expected 1–300): {directory}"); return 2; }
 }
 if (boxes.Count == 0) { Console.Error.WriteLine("No Box 001-style folders found. Select the parent HOME dump folder."); return 2; }
 var files = new List<(string Path, int Box, int Slot)>();
